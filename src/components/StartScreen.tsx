@@ -4,143 +4,119 @@ interface StartScreenProps {
 
 export function StartScreen({ onStart }: StartScreenProps) {
   return (
-    <div className="relative flex flex-col items-center justify-center min-h-full p-6 bg-memphis-white overflow-hidden">
-      {/* Geometric Memphis background shapes */}
-      <div className="absolute top-0 left-0 w-80 h-80 bg-memphis-cyan rounded-full -translate-x-1/2 -translate-y-1/2 opacity-80"></div>
-      <div className="absolute top-20 right-10 w-32 h-32 bg-memphis-pink rotate-45 opacity-90"></div>
-      <div className="absolute bottom-10 left-20 w-40 h-40 border-8 border-memphis-yellow rounded-full opacity-70"></div>
-      <div className="absolute top-1/2 right-0 w-60 h-60 bg-memphis-purple translate-x-1/3 opacity-40" style={{ clipPath: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)' }}></div>
-      <div className="absolute bottom-0 right-1/4 w-48 h-48 border-8 border-memphis-cyan rotate-12 opacity-60"></div>
+    <div className="relative flex flex-col items-center justify-center min-h-full p-6 bg-gradient-to-br from-light via-white to-light overflow-hidden">
+      {/* Subtle gradient orbs */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl translate-x-1/3 -translate-y-1/3"></div>
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -translate-x-1/3 translate-y-1/3"></div>
       
-      {/* Zigzag patterns */}
-      <svg className="absolute top-1/4 left-10 w-24 h-24 opacity-70 animate-zigzag" viewBox="0 0 100 100">
-        <path d="M 10 10 L 30 30 L 50 10 L 70 30 L 90 10" stroke="#FFD60A" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M 10 40 L 30 60 L 50 40 L 70 60 L 90 40" stroke="#FFD60A" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M 10 70 L 30 90 L 50 70 L 70 90 L 90 70" stroke="#FFD60A" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
+      {/* Grid pattern overlay */}
+      <div className="absolute inset-0 opacity-5" style={{ 
+        backgroundImage: 'linear-gradient(var(--color-gray) 1px, transparent 1px), linear-gradient(90deg, var(--color-gray) 1px, transparent 1px)',
+        backgroundSize: '40px 40px'
+      }}></div>
       
-      {/* Squiggly line decorations */}
-      <svg className="absolute bottom-1/3 right-10 w-32 h-32 opacity-60" viewBox="0 0 100 100">
-        <path d="M 10 50 Q 30 10, 50 50 T 90 50" stroke="#FF006E" strokeWidth="6" fill="none" strokeLinecap="round"/>
-      </svg>
-      
-      {/* Floating circles */}
-      <div className="absolute top-1/3 left-1/3 w-12 h-12 bg-memphis-yellow rounded-full opacity-80 animate-memphis-bounce" style={{ '--rotate': '0deg' } as React.CSSProperties}></div>
-      <div className="absolute bottom-1/4 right-1/3 w-8 h-8 bg-memphis-pink rounded-full opacity-90 animate-memphis-bounce" style={{ '--rotate': '0deg', animationDelay: '0.5s' } as React.CSSProperties}></div>
-      
-      {/* Small geometric accents */}
-      <div className="absolute top-40 left-1/4 w-6 h-6 bg-memphis-black rotate-45 opacity-70"></div>
-      <div className="absolute bottom-40 left-1/2 w-10 h-10 border-4 border-memphis-cyan rounded-full opacity-60"></div>
-      <div className="absolute top-2/3 right-20 w-8 h-8 bg-memphis-purple rotate-12 opacity-70" style={{ clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)' }}></div>
-      
-      <div className="text-center max-w-3xl relative z-10 animate-fade-in-up">
-        {/* Hero section with title */}
-        <div className="mb-8 mt-4">
-          {/* Badge with geometric background */}
-          <div className="relative inline-block mb-6 px-8 py-3 bg-memphis-yellow transform rotate-3">
-            <div className="absolute -top-2 -left-2 w-6 h-6 bg-memphis-pink"></div>
-            <div className="absolute -bottom-2 -right-2 w-6 h-6 bg-memphis-cyan rounded-full"></div>
-            <span className="font-marker text-xl text-memphis-black relative z-10" style={{ fontFamily: 'var(--font-marker)' }}>
-              ICE BREAKER! 🎉
+      <div className="text-center max-w-4xl relative z-10 animate-fade-in-up">
+        {/* Header section */}
+        <div className="mb-12">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 bg-white rounded-full shadow-sm border border-secondary/20">
+            <div className="w-2 h-2 bg-primary rounded-full animate-pulse-gentle"></div>
+            <span className="text-sm font-medium text-gray uppercase tracking-wider" style={{ fontFamily: 'var(--font-primary)' }}>
+              Interactive Icebreaker
             </span>
           </div>
           
-          <div className="relative inline-block">
-            <div className="absolute -inset-4 bg-memphis-cyan transform -rotate-2 opacity-40"></div>
-            <div className="absolute -inset-3 bg-memphis-pink transform rotate-1 opacity-30"></div>
-            <h1 className="relative text-8xl md:text-9xl font-marker text-memphis-black mb-4 transform -rotate-1"
-                style={{ 
-                  fontFamily: 'var(--font-marker)', 
-                  textShadow: '6px 6px 0px #FFD60A, 8px 8px 0px #000000'
-                }}>
-              SOC OPS
-            </h1>
-          </div>
+          {/* Main title */}
+          <h1 className="text-6xl md:text-7xl font-bold text-dark mb-4 tracking-tight"
+              style={{ fontFamily: 'var(--font-primary)' }}>
+            SOC OPS
+          </h1>
           
-          {/* Geometric divider */}
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="w-12 h-12 bg-memphis-pink rotate-45"></div>
-            <div className="w-16 h-1 bg-memphis-black"></div>
-            <p className="text-4xl text-memphis-black font-marker transform rotate-2"
-               style={{ fontFamily: 'var(--font-marker)' }}>
-              SOCIAL BINGO
+          {/* Subtitle with accent line */}
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <div className="w-16 h-px bg-gradient-to-r from-transparent to-secondary"></div>
+            <p className="text-2xl md:text-3xl font-medium text-gray"
+               style={{ fontFamily: 'var(--font-secondary)' }}>
+              Social Bingo
             </p>
-            <div className="w-16 h-1 bg-memphis-black"></div>
-            <div className="w-12 h-12 border-4 border-memphis-cyan rounded-full"></div>
+            <div className="w-16 h-px bg-gradient-to-l from-transparent to-secondary"></div>
           </div>
           
-          {/* Bold zigzag underline */}
-          <svg className="w-80 h-8 mx-auto" viewBox="0 0 320 32" xmlns="http://www.w3.org/2000/svg">
-            <path d="M 10 16 L 30 8 L 50 16 L 70 8 L 90 16 L 110 8 L 130 16 L 150 8 L 170 16 L 190 8 L 210 16 L 230 8 L 250 16 L 270 8 L 290 16 L 310 8" 
-                  stroke="#8338EC" 
-                  strokeWidth="5" 
-                  fill="none" 
-                  strokeLinecap="round"
-                  strokeLinejoin="round"/>
-          </svg>
+          <p className="text-base text-gray-light max-w-xl mx-auto" style={{ fontFamily: 'var(--font-primary)' }}>
+            Connect with colleagues through an engaging game of social discovery
+          </p>
         </div>
         
-        {/* Instructions cards with bold Memphis style */}
-        <div className="grid md:grid-cols-3 gap-6 mb-10">
-          <div className="relative bg-memphis-cyan p-6 transform hover:rotate-2 transition-transform border-4 border-memphis-black">
-            <div className="absolute -top-3 -right-3 w-12 h-12 bg-memphis-pink flex items-center justify-center font-marker text-2xl text-memphis-white border-4 border-memphis-black rotate-12">1</div>
-            <div className="absolute bottom-2 left-2 w-8 h-8 bg-memphis-yellow rotate-45 opacity-60"></div>
-            <div className="text-5xl mb-3">🔍</div>
-            <h3 className="font-marker text-2xl text-memphis-black mb-2" style={{ fontFamily: 'var(--font-marker)' }}>
-              FIND PEOPLE
+        {/* Instructions cards */}
+        <div className="grid md:grid-cols-3 gap-6 mb-12">
+          <div className="relative bg-white p-8 rounded-2xl shadow-md hover:shadow-lg transition-shadow border border-gray/10">
+            <div className="absolute -top-4 -right-4 w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-semibold text-lg shadow-md">1</div>
+            <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-4 mx-auto">
+              <span className="text-3xl">🔍</span>
+            </div>
+            <h3 className="font-semibold text-xl text-dark mb-3" style={{ fontFamily: 'var(--font-primary)' }}>
+              Find People
             </h3>
-            <p className="text-base font-bold text-memphis-black" style={{ fontFamily: 'Arial, sans-serif' }}>
+            <p className="text-sm text-gray leading-relaxed" style={{ fontFamily: 'var(--font-secondary)' }}>
               Match the prompts with people you meet
             </p>
           </div>
           
-          <div className="relative bg-memphis-yellow p-6 transform hover:-rotate-2 transition-transform border-4 border-memphis-black">
-            <div className="absolute -top-3 -right-3 w-12 h-12 bg-memphis-purple flex items-center justify-center font-marker text-2xl text-memphis-white border-4 border-memphis-black -rotate-12">2</div>
-            <div className="absolute top-2 left-2 w-6 h-6 bg-memphis-cyan rounded-full opacity-70"></div>
-            <div className="text-5xl mb-3">✏️</div>
-            <h3 className="font-marker text-2xl text-memphis-black mb-2" style={{ fontFamily: 'var(--font-marker)' }}>
-              MARK BOXES
+          <div className="relative bg-white p-8 rounded-2xl shadow-md hover:shadow-lg transition-shadow border border-gray/10">
+            <div className="absolute -top-4 -right-4 w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-white font-semibold text-lg shadow-md">2</div>
+            <div className="w-14 h-14 bg-secondary/10 rounded-xl flex items-center justify-center mb-4 mx-auto">
+              <span className="text-3xl">✓</span>
+            </div>
+            <h3 className="font-semibold text-xl text-dark mb-3" style={{ fontFamily: 'var(--font-primary)' }}>
+              Mark Squares
             </h3>
-            <p className="text-base font-bold text-memphis-black" style={{ fontFamily: 'Arial, sans-serif' }}>
+            <p className="text-sm text-gray leading-relaxed" style={{ fontFamily: 'var(--font-secondary)' }}>
               Tap squares when you find a match
             </p>
           </div>
           
-          <div className="relative bg-memphis-pink p-6 transform hover:rotate-2 transition-transform border-4 border-memphis-black">
-            <div className="absolute -top-3 -right-3 w-12 h-12 bg-memphis-cyan flex items-center justify-center font-marker text-2xl text-memphis-black border-4 border-memphis-black rotate-12">3</div>
-            <div className="absolute bottom-2 right-2 w-8 h-8 border-4 border-memphis-white rotate-12"></div>
-            <div className="text-5xl mb-3">🎯</div>
-            <h3 className="font-marker text-2xl text-memphis-white mb-2" style={{ fontFamily: 'var(--font-marker)' }}>
-              GET BINGO!
+          <div className="relative bg-white p-8 rounded-2xl shadow-md hover:shadow-lg transition-shadow border border-gray/10">
+            <div className="absolute -top-4 -right-4 w-10 h-10 bg-accent rounded-full flex items-center justify-center text-white font-semibold text-lg shadow-md">3</div>
+            <div className="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-4 mx-auto">
+              <span className="text-3xl">🎯</span>
+            </div>
+            <h3 className="font-semibold text-xl text-dark mb-3" style={{ fontFamily: 'var(--font-primary)' }}>
+              Get Bingo
             </h3>
-            <p className="text-base font-bold text-memphis-white" style={{ fontFamily: 'Arial, sans-serif' }}>
+            <p className="text-sm text-gray leading-relaxed" style={{ fontFamily: 'var(--font-secondary)' }}>
               Complete 5 in a row to win
             </p>
           </div>
         </div>
 
-        {/* Call to action with bold Memphis style */}
+        {/* Call to action */}
         <div className="relative">
-          <div className="absolute -top-6 -left-6 w-16 h-16 bg-memphis-yellow rotate-45 opacity-40 animate-spin-slow"></div>
-          <div className="absolute -bottom-6 -right-6 w-12 h-12 bg-memphis-cyan rounded-full opacity-50"></div>
-          
           <button
             onClick={onStart}
-            className="relative w-full md:w-auto md:px-20 bg-memphis-black text-memphis-yellow font-marker py-8 px-12 text-4xl transform hover:rotate-1 hover:scale-105 active:scale-95 transition-all border-6 border-memphis-black shadow-[12px_12px_0px_0px_#FF006E] hover:shadow-[16px_16px_0px_0px_#FF006E] active:shadow-[8px_8px_0px_0px_#FF006E]"
-            style={{ fontFamily: 'var(--font-marker)' }}
+            className="relative inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary-dark text-white font-semibold py-4 px-12 rounded-xl text-lg transition-all hover:shadow-xl hover:scale-105 active:scale-100 shadow-lg"
+            style={{ fontFamily: 'var(--font-primary)' }}
           >
-            <div className="absolute -top-4 -left-4 w-10 h-10 bg-memphis-cyan rotate-45"></div>
-            <div className="absolute -bottom-4 -right-4 w-8 h-8 bg-memphis-pink rounded-full"></div>
-            <span className="relative z-10">LET'S PLAY!</span>
+            Start Playing
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
           </button>
-        </div>
-        
-        {/* Footer geometric decorations */}
-        <div className="mt-10 flex justify-center gap-4">
-          <div className="w-6 h-6 bg-memphis-pink rotate-45 animate-memphis-bounce" style={{ '--rotate': '0deg' } as React.CSSProperties}></div>
-          <div className="w-6 h-6 border-3 border-memphis-cyan rounded-full animate-memphis-bounce" style={{ '--rotate': '0deg', animationDelay: '0.2s' } as React.CSSProperties}></div>
-          <div className="w-6 h-6 bg-memphis-yellow animate-memphis-bounce" style={{ '--rotate': '0deg', animationDelay: '0.4s' } as React.CSSProperties}></div>
-          <div className="w-6 h-6 bg-memphis-purple rotate-45 animate-memphis-bounce" style={{ '--rotate': '0deg', animationDelay: '0.6s' } as React.CSSProperties}></div>
+          
+          {/* Trust indicators */}
+          <div className="mt-8 flex items-center justify-center gap-6 text-xs text-gray-light">
+            <div className="flex items-center gap-2">
+              <svg className="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+              <span>No signup required</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <svg className="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+              <span>Quick & easy</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
