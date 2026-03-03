@@ -15,6 +15,12 @@
   --font-handwriting: 'Caveat', cursive;
   --font-doodle: 'Indie Flower', cursive;
   --font-marker: 'Permanent Marker', cursive;
+  --color-memphis-pink: #FF006E;
+  --color-memphis-cyan: #00F5FF;
+  --color-memphis-yellow: #FFD60A;
+  --color-memphis-black: #000000;
+  --color-memphis-white: #FFFFFF;
+  --color-memphis-purple: #8338EC;
 }
 
 html,
@@ -220,4 +226,32 @@ body {
   opacity: 0.3;
   color: var(--color-ink);
   animation: wiggle 2s ease-in-out infinite;
+}
+
+/* Memphis design utilities */
+@keyframes zigzag-slide {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(20px); }
+}
+
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes memphis-bounce {
+  0%, 100% { transform: translateY(0) rotate(var(--rotate, 0deg)); }
+  50% { transform: translateY(-15px) rotate(var(--rotate, 0deg)); }
+}
+
+.animate-zigzag {
+  animation: zigzag-slide 4s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.animate-memphis-bounce {
+  animation: memphis-bounce 2s ease-in-out infinite;
 }
