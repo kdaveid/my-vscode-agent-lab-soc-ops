@@ -45,3 +45,33 @@ if (typeof window === 'undefined') return null;
 
 ## Deployment
 Auto-deploys to GitHub Pages on push to `main`. Vite detects base path from `VITE_REPO_NAME` env var.
+
+## Design Guide — Notebook Doodle Sketch
+**Aesthetic**: Hand-drawn notebook with pencil sketches, doodles, and highlighter marks.
+
+**Fonts**:
+- `--font-handwriting`: 'Caveat' for body text (cursive, natural handwriting)
+- `--font-doodle`: 'Indie Flower' for UI elements (playful, sketchy)
+- `--font-marker`: 'Permanent Marker' for titles (bold, hand-drawn)
+
+**Colors**:
+- Paper: cream/beige backgrounds (`--color-paper`, `--color-paper-dark`)
+- Ink: dark blue-gray for text and borders (`--color-ink`, `--color-ink-light`)
+- Highlights: yellow and pink highlighter effects (`--color-highlight-yellow`, `--color-highlighter`)
+- Accents: blue checkmarks (`--color-checkmark`), orange for bingo wins (`--color-bingo`)
+
+**Visual Elements**:
+- Ruled lines background (repeating horizontal lines)
+- Red margin line on left (like notebook paper)
+- Sketchy borders (2px solid with slight rotation)
+- Box shadows instead of blur (hand-drawn aesthetic)
+- Emoji doodles (✏️, ⭐, ✨, ✓) scattered as decorations
+- SVG hand-drawn underlines and checkmarks
+- Transform rotations (-rotate-1, rotate-1, -rotate-2) for organic feel
+
+**Interactions**:
+- `animate-wiggle`: subtle rotation wobble
+- `animate-scribble-in`: checkmark drawing animation
+- Buttons: shadow-box effect that shifts on press
+- Hover states: subtle rotation and shadow changes
+- No smooth gradients—use flat colors with overlays
