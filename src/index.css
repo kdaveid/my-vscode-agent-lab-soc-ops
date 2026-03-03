@@ -1,5 +1,5 @@
-@import 'tailwindcss';
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Indie+Flower&family=Permanent+Marker&display=swap');
+@import 'tailwindcss';
 
 @theme {
   --color-paper: #fefcf3;
@@ -90,12 +90,110 @@ body {
   100% { stroke-dashoffset: 0; }
 }
 
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px) rotate(var(--rotate-start, 0deg)); 
+  }
+  50% { 
+    transform: translateY(-20px) rotate(var(--rotate-end, 0deg)); 
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes title-bounce {
+  0%, 100% {
+    transform: rotate(-1deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-1deg) translateY(-5px);
+  }
+}
+
+@keyframes draw-line {
+  0% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-gentle {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes bounce-gentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--rotate, 0deg));
+  }
+}
+
 .animate-wiggle {
   animation: wiggle 0.3s ease-in-out;
 }
 
 .animate-scribble-in {
   animation: scribble-in 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.animate-float {
+  --rotate-start: 12deg;
+  --rotate-end: -12deg;
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  --rotate-start: -6deg;
+  --rotate-end: 6deg;
+  animation: float 6s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out;
+}
+
+.animate-title-bounce {
+  animation: title-bounce 2s ease-in-out infinite;
+}
+
+.animate-draw-line {
+  animation: draw-line 2s ease-in-out;
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 3s ease-in-out infinite;
+}
+
+.animate-bounce-gentle {
+  --rotate: 3deg;
+  animation: bounce-gentle 3s ease-in-out infinite;
+}
+
+.animate-bounce-gentle-delayed {
+  --rotate: -6deg;
+  animation: bounce-gentle 3s ease-in-out infinite;
+  animation-delay: 0.5s;
 }
 
 /* Hand-drawn checkmark */
